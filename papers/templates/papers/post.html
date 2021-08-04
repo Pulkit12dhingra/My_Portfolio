@@ -1,0 +1,12 @@
+{% extends "personal/header.html" %}
+{% block content %}
+<h3><a href="/papers/{{post.id}}">{{ post.title }}</a></h3>
+
+
+<div class = "container">
+	<p style="font-size: 20px; font-weight:500">
+	{{ post.body|safe|linebreaks}}
+</p>
+</div>
+<br><br>
+{% endblock %}
