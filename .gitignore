@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environments and secrets
+.venv/
+.env
+.env.*
+
+# Django generated files
+staticfiles/
