@@ -2,7 +2,7 @@
 
 A personal portfolio website built with Django, HTML, and CSS. The Django project is configured in `mysite/`, with separate apps for personal pages, blog posts, projects, and papers.
 
-The original deployment link and project screenshots may be out of date. The repository currently declares Python 3.7.10 in `runtime.txt` and pins Django 1.9 in `requirements.txt`; this is a legacy dependency stack and should be treated as such.
+The original deployment link and project screenshots may be out of date. The application now targets Python 3.12 and Django 5.2 LTS. The Django 1.9/Python 3.7 stack was incompatible with current Python runtimes and has been upgraded.
 
 ## Project layout
 
@@ -17,15 +17,13 @@ The original deployment link and project screenshots may be out of date. The rep
 
 ## Requirements
 
-Use the Python version declared in `runtime.txt` (Python 3.7.10) with the dependencies in `requirements.txt`. Django 1.9 is end-of-life and is not compatible with all newer Python versions. A dependency/framework upgrade should be planned and tested separately rather than silently changing versions as part of setup.
+Use Python 3.12.7 and the pinned dependencies in `requirements.txt` (Django 5.2.20 and WhiteNoise 6.12.0).
 
 Install the declared dependencies in an isolated environment:
 
 ```sh
-python3.7 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
 ## Configuration
@@ -62,19 +60,14 @@ Open http://127.0.0.1:8000/ in a browser. The project uses SQLite by default and
 
 ## Tests
 
-The security-settings regression tests use only the Python standard library and can be run independently of the legacy Django runtime:
+Run the settings regression tests and the Django application tests:
 
 ```sh
-python -m unittest discover -s tests -v
+uv run --python .venv/bin/python -m unittest discover -s tests -v
+uv run --python .venv/bin/python manage.py test
 ```
 
-The original Django test command is:
-
-```sh
-python manage.py test
-```
-
-The existing Django 1.9 dependency may fail on newer Python versions before the application test suite starts. Resolve that compatibility issue as part of a separately scoped framework upgrade; do not interpret a test-runner startup failure as a passing application test suite.
+The Django suite covers the home/contact pages and list/detail pages for blog posts, projects, and papers. Tests use an isolated in-memory SQLite database.
 
 ## Deployment security note
 

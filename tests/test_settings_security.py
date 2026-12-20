@@ -1,7 +1,6 @@
 """Security-related settings regression tests.
 
-These tests use the standard library so they can run even when the legacy
-Django 1.9 application cannot start on a newer Python runtime.
+These settings regression tests use only the Python standard library.
 """
 
 import importlib
