@@ -1,11 +1,11 @@
-from django.conf.urls import url,include
+from django.urls import re_path, include
 from django.contrib import admin
 
 urlpatterns = [
-    url(r'^admin/', admin.site.urls),
-    url(r'^', include('personal.urls')),
-    url(r'^blog/', include('blog.urls')),
-    url(r'^projects/', include('projects.urls')),
-    url(r'^papers/', include('papers.urls')),
+    re_path(r'^admin/', admin.site.urls),
+    re_path(r'^', include('personal.urls')),
+    re_path(r'^blog/', include('blog.urls')),
+    re_path(r'^projects/', include('projects.urls')),
+    re_path(r'^papers/', include('papers.urls')),
     
 ]
